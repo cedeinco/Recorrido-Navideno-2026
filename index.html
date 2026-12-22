@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Convocatoria de Artistas – Recorrido Navideño 2026</title>
-  <meta name="description" content="Inscripción de presentaciones artísticas locales – Actividad No. 10 Recorrido Navideño 2026, localidad Rafael Uribe Uribe.">
+  <title>Convocatoria de Artistas Locales – Diciembre 2026</title>
+  <meta name="description" content="Inscripción de presentaciones artísticas locales – Actividad No. 10 Recorrido Navideño 2026 y Actividad No. 4 Con la Sabiduría, Damos Inicio a la Felicidad Decembrina – localidad Rafael Uribe Uribe.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -116,6 +116,28 @@
 
     .check{display:flex; gap:12px; align-items:flex-start; padding:12px 0; font-size:14px; line-height:1.5; cursor:pointer}
     .check input{width:20px; height:20px; accent-color:var(--azul2); margin-top:2px; flex:0 0 20px}
+    /* ---------- Selección de actividad ---------- */
+    .actividades{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+    @media(max-width:640px){.actividades{grid-template-columns:1fr}}
+    .act input{display:none}
+    .act label{position:relative; display:flex; gap:14px; align-items:flex-start; height:100%; cursor:pointer; padding:18px 16px;
+      border:2px solid var(--borde); border-radius:16px; background:#fff; transition:all .2s}
+    .act label:hover{border-color:var(--amarillo); transform:translateY(-2px)}
+    .act .act-ico{width:52px; height:52px; flex:0 0 52px; border-radius:14px; display:grid; place-items:center; font-size:24px; color:#fff}
+    .act.a10 .act-ico{background:linear-gradient(135deg,var(--rojo),var(--magenta))}
+    .act.a4 .act-ico{background:linear-gradient(135deg,var(--verde),#2F7A1F)}
+    .act .act-txt b{display:block; font-size:13px; color:var(--azul2); letter-spacing:.3px}
+    .act .act-txt span{display:block; font-size:15.5px; font-weight:700; line-height:1.35; margin-top:2px}
+    .act .act-txt small{display:block; font-size:12.5px; color:var(--gris); margin-top:6px; line-height:1.4}
+    .act .act-check{position:absolute; top:12px; right:12px; font-size:20px; color:var(--borde)}
+    .act input:checked + label{border-color:var(--azul2); background:#F2F7FF; box-shadow:0 0 0 4px rgba(30,86,168,.13)}
+    .act input:checked + label .act-check{color:var(--azul2)}
+    .act.cerrada label{opacity:.5; cursor:not-allowed; transform:none}
+    .act .act-cerrada{display:none; margin-top:6px; font-size:12px; font-weight:700; color:var(--rojo)}
+    .act.cerrada .act-cerrada{display:block}
+    .act-elegida{display:none; margin-top:14px; padding:10px 14px; border-radius:12px; background:#E8F6E3; color:#2F7A1F; font-size:14px; font-weight:600}
+    .act-elegida.visible{display:block}
+
     #bloquePromotor{display:none}
     #bloquePromotor.visible{display:block}
 
@@ -152,7 +174,7 @@
   <div class="luces"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <div class="logo"><img src="logo.jpg" alt="UT Cultura CEDEPRO 2026"></div>
   <h1>Convocatoria de Artistas Locales</h1>
-  <p class="sub">Actividad No. 10 – Recorrido Navideño 2026 · Acción Afirmativa FDLRUU</p>
+  <p class="sub">Recorrido Navideño 2026 · Con la Sabiduría, Damos Inicio a la Felicidad Decembrina</p>
   <div class="chips">
     <span class="chip"><i class="fa-solid fa-location-dot"></i>Localidad Rafael Uribe Uribe</span>
     <span class="chip"><i class="fa-solid fa-masks-theater"></i>Música · Teatro · Danza · Artes Plásticas</span>
@@ -170,6 +192,37 @@
   </section>
 
   <form id="formulario" novalidate>
+
+    <!-- Actividad -->
+    <section class="card" id="cardActividad">
+      <div class="card-titulo">
+        <div class="ico"><i class="fa-solid fa-star"></i></div>
+        <h2>¿A Qué Actividad se Inscribe? <span class="req">*</span><small>Selecciona la actividad en la que quieren presentarse</small></h2>
+      </div>
+      <div class="actividades">
+        <div class="act a10" data-cod="10">
+          <input type="radio" name="actividad" id="act10" value="10">
+          <label for="act10">
+            <div class="act-ico"><i class="fa-solid fa-holly-berry"></i></div>
+            <div class="act-txt"><b>ACTIVIDAD No. 10</b><span>Recorrido Navideño 2026</span>
+              <small>Acción Afirmativa FDLRUU · Nodos culturales itinerantes por la localidad</small>
+              <div class="act-cerrada">Inscripciones cerradas</div></div>
+            <i class="fa-solid fa-circle-check act-check"></i>
+          </label>
+        </div>
+        <div class="act a4" data-cod="4">
+          <input type="radio" name="actividad" id="act4" value="4">
+          <label for="act4">
+            <div class="act-ico"><i class="fa-solid fa-bus"></i></div>
+            <div class="act-txt"><b>ACTIVIDAD No. 4</b><span>DGRAL. Con la Sabiduría, Damos Inicio a la Felicidad Decembrina</span>
+              <small>Presupuestos Participativos No. 55266 · Recorridos en chiva fiestera</small>
+              <div class="act-cerrada">Inscripciones cerradas</div></div>
+            <i class="fa-solid fa-circle-check act-check"></i>
+          </label>
+        </div>
+      </div>
+      <div class="act-elegida" id="actElegida"></div>
+    </section>
 
     <!-- Antes de empezar -->
     <section class="card info">
@@ -308,7 +361,7 @@
         <h2>Autorizaciones<small>Ley 1581 de 2012 – Protección de Datos Personales</small></h2>
       </div>
       <label class="check"><input type="checkbox" id="aceptaDatos">
-        <span>Autorizo de manera libre, previa, expresa e informada a <b>UT Cultura CEDEPRO 2026</b>, operador del Contrato de Prestación de Servicios No. 661 de 2026, para recolectar y tratar los datos personales y documentos de los integrantes registrados, con el fin de verificar requisitos, evaluar y seleccionar las presentaciones artísticas, contactarnos y soportar la ejecución de la Actividad No. 10 – Recorrido Navideño 2026. Declaro que cuento con la autorización de cada integrante (y de los acudientes en el caso de menores de edad) para entregar esta información. Conozco que podemos conocer, actualizar, rectificar y solicitar la supresión de los datos, conforme a la Ley 1581 de 2012.</span>
+        <span>Autorizo de manera libre, previa, expresa e informada a <b>UT Cultura CEDEPRO 2026</b>, operador del Contrato de Prestación de Servicios No. 661 de 2026, para recolectar y tratar los datos personales y documentos de los integrantes registrados, con el fin de verificar requisitos, evaluar y seleccionar las presentaciones artísticas, contactarnos y soportar la ejecución de la actividad seleccionada (Actividad No. 10 – Recorrido Navideño 2026 o Actividad No. 4 – Con la Sabiduría, Damos Inicio a la Felicidad Decembrina). Declaro que cuento con la autorización de cada integrante (y de los acudientes en el caso de menores de edad) para entregar esta información. Conozco que podemos conocer, actualizar, rectificar y solicitar la supresión de los datos, conforme a la Ley 1581 de 2012.</span>
       </label>
       <label class="check"><input type="checkbox" id="declara">
         <span>Declaro que la información y los documentos entregados son verídicos, y entiendo que si la presentación artística es seleccionada deberemos firmar la autorización de uso de imagen y manejo de datos.</span>
@@ -323,6 +376,7 @@
     <h2>¡Inscripción Recibida!</h2>
     <p id="txtExito"></p>
     <div class="consec" id="txtConsecutivo"></div>
+    <p id="txtActividadExito" style="font-weight:600;color:#14306B;margin-top:0"></p>
     <p>Guarda este número. Las presentaciones que cumplan con la documentación serán evaluadas en el Comité Técnico de Seguimiento y te contactaremos con el resultado. También enviamos una confirmación al correo del representante.</p>
   </section>
 
@@ -488,6 +542,17 @@
     CFG = Object.assign(CFG, c || {});
     document.querySelectorAll('.mbPdf').forEach(e => e.textContent = CFG.maxMbPdf);
     if (c && c.abiertas === false) { $('formulario').classList.add('oculto'); $('vistaCerrada').classList.remove('oculto'); }
+    if (c && Array.isArray(c.actividades)) {
+      c.actividades.forEach(a => {
+        const box = document.querySelector(`.act[data-cod="${a.codigo}"]`);
+        if (!box) return;
+        box.classList.toggle('cerrada', !a.abierta);
+        const r = box.querySelector('input');
+        r.disabled = !a.abierta;
+        if (!a.abierta && r.checked) { r.checked = false; mostrarActividad(); }
+      });
+      if (c.actividades.length && c.actividades.every(a => !a.abierta)) { $('formulario').classList.add('oculto'); $('vistaCerrada').classList.remove('oculto'); }
+    }
     actualizarResumen();
   }
   if (API_URL.indexOf('http') === 0) fetch(API_URL + '?api=config').then(r => r.json()).then(aplicarConfig).catch(() => {});
@@ -500,6 +565,22 @@
     cont.querySelectorAll('input').forEach(i => i.addEventListener('change', () => onChange && onChange(i.value, f)));
   }
   const valorSiNo = (cont) => { const c = cont.querySelector('input:checked'); return c ? c.value : ''; };
+
+  /* ---------- Actividad ---------- */
+  const NOMBRES_ACT = {
+    '10': 'Actividad No. 10 – Recorrido Navideño 2026',
+    '4': 'Actividad No. 4 – DGRAL. Con la Sabiduría, Damos Inicio a la Felicidad Decembrina'
+  };
+  function mostrarActividad() {
+    const r = document.querySelector('input[name=actividad]:checked');
+    const box = $('actElegida');
+    box.classList.toggle('visible', !!r);
+    box.innerHTML = '';
+    if (r) {
+      const i = document.createElement('i'); i.className = 'fa-solid fa-check'; box.append(i, ' Te estás inscribiendo en: ' + NOMBRES_ACT[r.value]);
+    }
+  }
+  document.querySelectorAll('input[name=actividad]').forEach(r => r.addEventListener('change', mostrarActividad));
 
   /* ---------- Georreferenciación ---------- */
   document.querySelectorAll('input[name=geo]').forEach(r => r.addEventListener('change', () => {
@@ -695,6 +776,10 @@
     if (enviando) return;
     if (API_URL.indexOf('http') !== 0) { toast('Falta configurar la URL del sistema (API_URL).'); return; }
 
+    // Actividad
+    const actSel = document.querySelector('input[name=actividad]:checked');
+    if (!actSel) { irA($('cardActividad')); toast('Selecciona la actividad a la que te inscribes.'); return; }
+
     // Validación general
     const form = e.target;
     const generales = ['agNombre', 'agDisciplina', 'agTrayectoria', 'agDescripcion', 'agVideo', 'agRedes', 'agPromotor', 'repNombre', 'repTipoDoc', 'repNumeroDoc', 'repTelefono', 'repCorreo'];
@@ -745,6 +830,7 @@
       const v = (id) => $(id).value.trim();
       const inicio = await api({
         accion: 'crear',
+        actividad: actSel.value,
         agrupacion: {
           nombre: v('agNombre'), disciplina: v('agDisciplina'), trayectoria: v('agTrayectoria'), descripcion: v('agDescripcion'),
           video: v('agVideo'), redes: v('agRedes'), repNombre: v('repNombre'), repTipoDoc: v('repTipoDoc'),
@@ -773,6 +859,7 @@
         const t = $('txtExito'); t.innerHTML = 'La inscripción de <b></b> fue recibida con <span></span> integrante(s). Número de inscripción:';
         t.querySelector('b').textContent = fin.nombre; t.querySelector('span').textContent = fin.integrantes;
         $('txtConsecutivo').textContent = fin.consecutivo;
+        $('txtActividadExito').textContent = fin.actividad || NOMBRES_ACT[actSel.value];
         $('vistaExito').classList.remove('oculto');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }, 400);
